@@ -82,16 +82,15 @@
   .dot-route{background:#38bdf8;}
   .dot-app{background:#4ade80;}
   .status-val{color:#f8fafc;font-weight:800;}
-  /* Day Mismatch Alert Strip */
   .day-alert{margin-top:5px;padding:5px 8px;border-radius:7px;background:rgba(245,158,11,.18);border:1px solid rgba(245,158,11,.5);display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:800;color:#fde68a;}
   .day-alert-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .day-alert-acts{display:flex;align-items:center;gap:5px;flex-shrink:0;}
   .day-switch-btn{border:none;border-radius:5px;padding:4px 9px;background:#f59e0b;color:#111;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap;}
   .day-dismiss-btn{border:none;background:transparent;color:#cbd5e1;font-size:14px;font-weight:800;cursor:pointer;padding:2px 4px;line-height:1;}
-  /* Table View + Sticky Duty Headers */
+  /* Table View + Sticky Duty Headers + Clickable Handover Cells */
   .sheet-wrap{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--sheet-bg);position:relative;}
   table.roster{border-collapse:separate;border-spacing:0;table-layout:fixed;background:var(--sheet-bg);margin:0;}
-  table.roster td{border-right:1.5px solid var(--grid-border);border-bottom:1.5px solid var(--grid-border);text-align:center;vertical-align:middle;padding:var(--cell-pad);font-family:"SF Pro Rounded",ui-rounded,"Hiragino Maru Gothic ProN","PingFang HK","Noto Sans TC","Heiti TC","Microsoft JhengHei",sans-serif;font-size:var(--cell-font);line-height:1.16;font-weight:900;-webkit-text-stroke:0.25px currentColor;letter-spacing:.2px;white-space:pre-line;word-break:keep-all;width:var(--cell-w);min-width:var(--cell-w);height:var(--cell-h);font-variant-numeric:tabular-nums;}
+  table.roster td{border-right:1.5px solid var(--grid-border);border-bottom:1.5px solid var(--grid-border);text-align:center;vertical-align:middle;padding:var(--cell-pad);font-family:"SF Pro Rounded",ui-rounded,"Hiragino Maru Gothic ProN","PingFang HK","Noto Sans TC","Heiti TC","Microsoft JhengHei",sans-serif;font-size:var(--cell-font);line-height:1.16;font-weight:900;-webkit-text-stroke:0.25px currentColor;letter-spacing:.2px;white-space:pre-line;word-break:keep-all;width:var(--cell-w);min-width:var(--cell-w);height:var(--cell-h);font-variant-numeric:tabular-nums;position:relative;}
   table.roster td.col-sticky{position:sticky;left:0;z-index:10;width:var(--sticky-w);min-width:var(--sticky-w);max-width:var(--sticky-w);border-right:2px solid var(--sticky-border);font-weight:800;font-size:var(--sticky-font);}
   table.roster td.sticky-early-hdr{position:sticky;top:0;z-index:15;}
   table.roster td.sticky-early-hdr.col-sticky{z-index:25;}
@@ -102,9 +101,11 @@
   table.roster td.hl-col{box-shadow:inset 2px 0 0 #2563eb,inset -2px 0 0 #2563eb;}
   table.roster td.dim-col{opacity:.36;}
   table.roster tr.night-start td{border-top:3px solid var(--night-divider);}
-  .footer-note{padding:9px 10px calc(24px + env(safe-area-inset-bottom,0px));font-size:11px;font-weight:700;color:var(--footer-fg);background:var(--sheet-bg);}
+  table.roster td.ho-cell{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px;}
+  table.roster td.ho-cell::after{content:"⇄";position:absolute;top:1px;right:2px;font-size:9px;line-height:1;opacity:.75;-webkit-text-stroke:0;}
+  .footer-note{padding:9px 10px calc(28px + env(safe-area-inset-bottom,0px));font-size:11px;font-weight:700;color:var(--footer-fg);background:var(--sheet-bg);}
   /* Focus Single-Duty Vertical Timeline View */
-  .focus-wrap{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--app-bg);padding:12px 12px calc(28px + env(safe-area-inset-bottom,0px));}
+  .focus-wrap{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--app-bg);padding:12px 12px calc(32px + env(safe-area-inset-bottom,0px));}
   .focus-inner{max-width:520px;margin:0 auto;}
   .focus-hero{background:linear-gradient(135deg,#182234,#0f172a);color:#f8fafc;border:1px solid #2b3a55;border-radius:14px;padding:14px 14px 12px;margin-bottom:12px;box-shadow:0 4px 14px rgba(0,0,0,.18);}
   .focus-hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
@@ -116,22 +117,56 @@
   .fh-k{font-size:11px;color:#94a3b8;font-weight:700;margin-bottom:2px;}
   .fh-v{font-size:15.5px;color:#fff;font-weight:900;font-variant-numeric:tabular-nums;word-break:break-word;}
   .fh-v.hi{color:#fde047;}
+  .ho-chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+  .ho-chip{border:none;border-radius:8px;padding:6px 10px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;text-align:left;line-height:1.25;max-width:100%;}
+  .ho-chip.give{background:rgba(245,158,11,.2);color:#b45309;border:1px solid rgba(245,158,11,.55);}
+  html[data-theme="dark"] .ho-chip.give{background:rgba(245,158,11,.22);color:#fde68a;border-color:rgba(245,158,11,.5);}
+  .ho-chip.take{background:rgba(37,99,235,.14);color:#1d4ed8;border:1px solid rgba(59,130,246,.45);}
+  html[data-theme="dark"] .ho-chip.take{background:rgba(59,130,246,.22);color:#93c5fd;border-color:rgba(59,130,246,.5);}
+  .focus-hero .ho-chip.take{background:rgba(56,189,248,.18);color:#bae6fd;border:1px solid rgba(56,189,248,.45);width:100%;justify-content:space-between;padding:8px 11px;}
   .tl-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
-  .tl-card{background:var(--card-bg);border:1px solid var(--card-border);border-left:5px solid #3b82f6;border-radius:11px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+  .tl-card{background:var(--card-bg);border:1px solid var(--card-border);border-left:5px solid #3b82f6;border-radius:11px;padding:10px 12px;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+  .tl-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
   .tl-card.kind-meal{border-left-color:#ef4444;background:rgba(239,68,68,.07);}
   .tl-card.kind-dead{border-left-color:#16a34a;background:rgba(22,163,74,.08);}
   .tl-card.kind-rest{border-left-color:#f59e0b;background:rgba(245,158,11,.1);}
-  .tl-card.kind-split{border-left-color:#8b5cf6;background:rgba(139,92,246,.1);justify-content:center;text-align:center;padding:12px;}
+  .tl-card.kind-split{border-left-color:#8b5cf6;background:rgba(139,92,246,.1);}
   .tl-card.kind-info{border-left-color:#0284c7;background:rgba(2,132,199,.08);}
   .tl-left{min-width:0;flex:1;}
   .tl-loc{display:inline-block;font-size:11.5px;font-weight:800;color:var(--card-sub);background:var(--pill-bg);padding:2px 7px;border-radius:5px;margin-bottom:4px;}
   .tl-main{font-size:16px;font-weight:900;line-height:1.3;white-space:pre-line;font-variant-numeric:tabular-nums;color:var(--modal-fg);}
   .tl-pill-badge{border-radius:7px;padding:4px 8px;font-size:12px;font-weight:900;white-space:nowrap;flex-shrink:0;border:1px solid rgba(0,0,0,.12);}
-  .focus-summary{background:linear-gradient(135deg,#f59e0b,#d97706);color:#111;border-radius:13px;padding:12px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;box-shadow:0 4px 12px rgba(245,158,11,.25);margin-bottom:12px;}
+  .focus-summary{background:linear-gradient(135deg,#f59e0b,#d97706);color:#111;border-radius:13px;padding:12px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;box-shadow:0 4px 12px rgba(245,158,11,.25);margin-bottom:10px;}
   .fs-k{font-size:11px;font-weight:800;opacity:.78;margin-bottom:2px;}
   .fs-v{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;}
+  .end-ho-bar{width:100%;margin-bottom:12px;padding:10px 12px;border-radius:11px;border:1.5px solid rgba(245,158,11,.6);background:rgba(245,158,11,.15);color:var(--modal-fg);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;}
   .focus-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
   .focus-act-btn{border:1px solid var(--modal-border);background:var(--card-bg);color:var(--modal-fg);border-radius:10px;padding:10px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;}
+  /* Handover Popup Cards */
+  .ho-sec{border:1px solid var(--modal-border);border-radius:12px;padding:12px;margin-bottom:11px;background:var(--pill-bg);}
+  .ho-sec:last-child{margin-bottom:0;}
+  .ho-sec.give-sec{border-left:4px solid #f59e0b;}
+  .ho-sec.take-sec{border-left:4px solid #2563eb;}
+  .ho-sec-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+  .ho-sec-title{font-size:13.5px;font-weight:900;color:var(--modal-fg);}
+  .ho-veh-tag{background:#1e293b;color:#fde047;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:900;}
+  .ho-kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+  .ho-kv-box{background:var(--modal-bg);border:1px solid var(--modal-border);border-radius:8px;padding:7px 9px;}
+  .ho-k{font-size:11px;font-weight:700;color:var(--modal-sub);margin-bottom:2px;}
+  .ho-v{font-size:14.5px;font-weight:900;color:var(--modal-fg);font-variant-numeric:tabular-nums;word-break:break-word;}
+  .ho-v.big-time{font-size:16.5px;color:#2563eb;}
+  html[data-theme="dark"] .ho-v.big-time{color:#38bdf8;}
+  .ho-v.big-give{font-size:16.5px;color:#d97706;}
+  html[data-theme="dark"] .ho-v.big-give{color:#fbbf24;}
+  .ho-note{font-size:12px;color:var(--modal-sub);line-height:1.45;margin-bottom:8px;}
+  .ho-jump-btn{width:100%;border:none;border-radius:8px;padding:9px;background:#2563eb;color:#fff;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;}
+  /* Floating Update Prompt Banner (non-disruptive) */
+  .update-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:440px;margin:0 auto;background:#0f172a;color:#f8fafc;border:1.5px solid #38bdf8;border-radius:13px;padding:10px 12px;box-shadow:0 10px 28px rgba(0,0,0,.45);z-index:260;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .upd-txt{font-size:13px;font-weight:800;line-height:1.35;}
+  .upd-txt small{display:block;font-size:11px;font-weight:600;color:#94a3b8;}
+  .upd-acts{display:flex;gap:6px;flex-shrink:0;}
+  .upd-now{border:none;border-radius:8px;padding:7px 12px;background:#38bdf8;color:#0b1120;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;}
+  .upd-later{border:1px solid #475569;border-radius:8px;padding:7px 10px;background:transparent;color:#cbd5e1;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;}
   /* Modals */
   .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:100;display:none;align-items:flex-end;justify-content:center;}
   .backdrop.open{display:flex;}
@@ -169,12 +204,10 @@
   .set-seg.cols-2{grid-template-columns:repeat(2,1fr);}
   .set-opt{border:1px solid var(--modal-border);background:var(--pill-bg);color:var(--pill-fg);border-radius:8px;padding:9px 4px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;text-align:center;}
   .set-opt.active{background:var(--pill-active-bg);color:var(--pill-active-fg);border-color:var(--pill-active-bg);}
-  /* Toggle Row */
   .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:var(--pill-bg);margin-bottom:14px;cursor:pointer;user-select:none;}
   .toggle-txt strong{display:block;font-size:13px;color:var(--modal-fg);}
   .toggle-txt span{font-size:11.5px;color:var(--modal-sub);}
   .toggle-chk{width:20px;height:20px;accent-color:#2563eb;flex-shrink:0;cursor:pointer;}
-  /* Changelog in Settings & What's New */
   .cl-box{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--pill-bg);}
   .cl-head{font-size:12.5px;font-weight:800;color:var(--modal-sub);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
   .cl-entry{padding:7px 0;border-top:1px solid var(--modal-border);font-size:12px;line-height:1.5;}
@@ -190,7 +223,9 @@
   .ver-info{flex:1;min-width:0;}
   .ver-info strong{color:var(--modal-fg);}
   .ver-check-btn{border:1px solid var(--modal-border);background:var(--modal-bg);color:var(--modal-fg);border-radius:7px;padding:6px 10px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0;}
-  .sub-action-btn{width:100%;margin-top:10px;padding:9px;border:1px solid var(--modal-border);background:var(--pill-bg);color:var(--pill-fg);border-radius:9px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;}
+  .sub-action-btn{width:100%;margin-top:9px;padding:9px;border:1px solid var(--modal-border);background:var(--pill-bg);color:var(--pill-fg);border-radius:9px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;}
+  .cache-btn{width:100%;margin-top:9px;padding:9px;border:1px solid rgba(56,189,248,.45);background:rgba(56,189,248,.1);color:#0284c7;border-radius:9px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;}
+  html[data-theme="dark"] .cache-btn{color:#38bdf8;}
   .danger-btn{width:100%;margin-top:8px;padding:10px;border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.08);color:#ef4444;border-radius:9px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;}
   .disc-list{margin:0 0 16px;padding-left:18px;font-size:13px;line-height:1.65;color:var(--modal-fg);}
   .disc-list li{margin-bottom:8px;}
@@ -221,7 +256,7 @@
       <input type="file" id="localEncInput" accept=".json" class="hidden" />
       <button class="local-pick-btn" id="btnLocalEnc" type="button">📂 單機測試：揀選 data.enc.json</button>
     </div>
-    <div class="lock-foot">東方筆記 v2.1.0・AES-256 端對端解密</div>
+    <div class="lock-foot">東方筆記 v2.2.0・AES-256 端對端解密</div>
   </div>
 </div>
 
@@ -261,20 +296,30 @@
     </div>
   </header>
 
-  <!-- Full Table View -->
   <main class="sheet-wrap" id="sheetWrap">
     <table class="roster" id="rosterTable"></table>
     <div class="footer-note" id="footerNote">＊本筆記只作參考之用，一切以官方系統及當值主管最新指示為準。</div>
   </main>
 
-  <!-- Single-Duty Vertical Timeline View -->
   <section class="focus-wrap hidden" id="focusWrap">
     <div class="focus-inner" id="focusInner"></div>
   </section>
 </div>
 
+<!-- Floating Non-Disruptive Update Banner -->
+<div class="update-bar hidden" id="updateBar">
+  <div class="upd-txt" id="updBarTxt">🔔 發現新版本<small>點擊立即更新，唔會清除通行碼</small></div>
+  <div class="upd-acts">
+    <button class="upd-now" id="btnApplyUpdate" type="button" data-i18n="updNow">立即更新</button>
+    <button class="upd-later" id="btnLaterUpdate" type="button" data-i18n="updLater">稍後</button>
+  </div>
+</div>
+
 <!-- Route & Duty Picker Modal -->
 <div class="backdrop" id="routeBackdrop"><div class="modal-card"><div class="modal-head"><div class="modal-title" id="routeModalTitle">改路線</div><button class="modal-close" id="closeRouteModal">✕</button></div><div class="modal-body" id="routeModalBody"></div></div></div>
+
+<!-- Handover Detail Modal (Forward + Reverse) -->
+<div class="backdrop center-modal" id="hoBackdrop"><div class="modal-card"><div class="modal-head"><div class="modal-title" id="hoModalTitle">⇄ 交接車資訊</div><button class="modal-close" id="closeHoModal">✕</button></div><div class="modal-body" id="hoModalBody"></div></div></div>
 
 <!-- Settings Modal -->
 <div class="backdrop" id="setBackdrop"><div class="modal-card"><div class="modal-head"><div class="modal-title" data-i18n="settingsTitle">設定</div><button class="modal-close" id="closeSetModal">✕</button></div><div class="modal-body">
@@ -291,7 +336,7 @@
   <div class="ver-box">
     <img class="ver-logo" src="data:image/jpeg;base64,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" alt="東方筆記">
     <div class="ver-info">
-      <strong id="verText">東方筆記 v2.1.0</strong><br>
+      <strong id="verText">東方筆記 v2.2.0</strong><br>
       <span id="verDateText">程式更新：20-12-2026</span>
     </div>
     <button class="ver-check-btn" id="btnManualCheck" data-i18n="checkNow">檢查更新</button>
@@ -300,6 +345,7 @@
     <div class="cl-head"><span data-i18n="clTitle">📝 最近更新紀錄</span></div>
     <div id="changelogList"></div>
   </div>
+  <button class="cache-btn" id="btnForceCache" data-i18n="forceCache">🔄 強制重整快取（保留密碼與設定）</button>
   <button class="sub-action-btn" id="btnShowDisc" data-i18n="viewDisc">📄 查看使用須知及免責聲明</button>
   <button class="danger-btn" id="btnLockLogout" data-i18n="lockLogout">🔒 鎖定並清除本機通行碼</button>
 </div></div></div>
@@ -310,9 +356,9 @@
   <button class="disc-agree-btn" id="btnAgreeDisc" data-i18n="discAgree">我已閱讀、明白並同意以上條款</button>
 </div></div></div>
 
-<!-- What's New Modal (auto-opens once after any update) -->
+<!-- What's New Modal -->
 <div class="backdrop center-modal" id="wnBackdrop"><div class="modal-card"><div class="modal-head"><div class="modal-title" data-i18n="wnTitle">🔔 最新更新通知</div></div><div class="modal-body">
-  <div class="wn-badge" id="wnBadge">v2.1.0</div>
+  <div class="wn-badge" id="wnBadge">v2.2.0</div>
   <div id="wnContent"></div>
   <button class="disc-agree-btn" id="btnCloseWn" style="margin-top:14px;" data-i18n="wnAck">知道了，開始使用</button>
 </div></div></div>
@@ -320,10 +366,12 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION="2.1.0";
+const APP_VERSION="2.2.0";
 const APP_UPDATED_DEFAULT="20-12-2026";
 const DATA_URL="./data.enc.json";
 const VERSION_URL="./version.json";
+const JIE_RE=/接([A-Za-z0-9\-]+)車/;
+const TIME_RE=/(\d{2}):(\d{2})/;
 
 const I18N={
   "zh-HK":{
@@ -331,17 +379,24 @@ const I18N={
     routeDatePrefix:"現有路線：",appDatePrefix:"程式更新：",modeFocus:"📋 精簡",modeTable:"📊 全表",
     dayWarnTpl:"⚠️ 今日係{T}（正睇緊{C}）",switchToToday:"切去{T}",
     jumpEarlyAll:"☀️ 睇全表早更",jumpLateAll:"🌙 睇全表夜更",
-    footerNote:"＊本筆記純作個人參考，一切以官方系統及當值主管最新指示為準。點「改路線」鎖定字軌後可按「📋 精簡」用直度清單睇表。",
+    footerNote:"＊本筆記純作個人參考，一切以官方系統及當值主管最新指示為準。點「⇄」標記格或精簡模式交接掣可即查前／後手交車時間。",
     routeModalTitle:"改路線",secRoute:"選擇路線（點選即時顯示該線字軌）",earlyDuties:"早更字軌（點選即跳轉並鎖定記住）",lateDuties:"夜更字軌（點選即跳轉至夜更並鎖定記住）",
     clearHl:"顯示全部（解除字軌鎖定）",settingsTitle:"設定",fontSize:"字體大小",fSm:"小",fMd:"中",fLg:"大",fXl:"特大",
     langLabel:"顯示語言",themeLabel:"外觀主題",tLight:"明亮版",tDark:"黑暗版",tAuto:"跟隨系統",
     autoDayTitle:"每次開 App 自動跳去今日日別",autoDaySub:"關閉時會保留上次睇緊嘅日別，並於唔夾時彈出提示",
     verDatePrefix:"程式更新：",checkNow:"檢查更新",checking:"檢查更新中...",upToDate:"已經係最新版本",
-    updatedToast:"已自動同步最新資料 v",offlineOnly:"目前為離線模式",clTitle:"📝 最近更新紀錄",clShowMore:"展開更早版本",clShowLess:"收起更早版本",
+    updatedToast:"已更新至最新版本 v",offlineOnly:"目前為離線模式",clTitle:"📝 最近更新紀錄",clShowMore:"展開更早版本",clShowLess:"收起更早版本",
+    forceCache:"🔄 強制重整快取（保留密碼與設定）",forceOffline:"⚠️ 目前無網絡，已取消清快取以免離線開唔到",forceWorking:"正在清除舊快取並重新載入...",
+    updFound:"🔔 發現新版本 v",updSub:"點擊立即更新，保留通行碼及所有設定",updNow:"立即更新",updLater:"稍後",updApplying:"正在同步最新資料...",
     viewDisc:"📄 查看使用須知及免責聲明",lockLogout:"🔒 鎖定並清除本機通行碼",
     wnTitle:"🔔 最新更新通知",wnAck:"知道了，開始使用",
     fSignIn:"簽到時間",fStartLoc:"開工地點",fNote:"備註／接車",fEndLoc:"收工地點",fEndTime:"收工時間",fOt:"補水",fTotal:"總工時",
     fBackTable:"📊 返去全表對照",fPickOther:"🔄 換路線／字軌",
+    hoTitle:"⇄ 交接車資訊",hoGiveTitle:"➡️ 交車畀人（後手幾時開）",hoTakeTitle:"⬅️ 接人部車（前手幾時交）",
+    hoNextDuty:"接車字軌",hoNextDep:"後手下程開出",hoNextLoc:"開出／接車地點",hoNextSign:"後手簽到",
+    hoPrevDuty:"前手字軌",hoPrevTrip:"前手上一程",hoPrevEnd:"前手交車／收工",hoPrevLoc:"交車地點",
+    hoJumpBtn:"🔍 跳去 {D} 睇全更",hoCrossNote:"跨線交車（{V} 車）。本筆記暫未收錄該外線更表，實際交車位置及時間請以當值站長／系統為準。",
+    hoGiveTip:"可按後手開出時間決定直接埋站交車定先泊埋一邊。",hoNoMatch:"本表內未搵到對應嘅交接車紀錄，請以現場指示為準。",
     discTitle:"使用須知及免責聲明",discAgree:"我已閱讀、明白並同意以上條款",
     discItems:[
       "<strong>非官方工具：</strong>本筆記純屬個人整理之輔助查閱介面，與任何機構或營運商均無任何關聯、授權或代表關係。",
@@ -355,17 +410,24 @@ const I18N={
     routeDatePrefix:"现有路线：",appDatePrefix:"程序更新：",modeFocus:"📋 精简",modeTable:"📊 全表",
     dayWarnTpl:"⚠️ 今日是{T}（正查看{C}）",switchToToday:"切去{T}",
     jumpEarlyAll:"☀️ 看全表早更",jumpLateAll:"🌙 看全表夜更",
-    footerNote:"＊本笔记纯作个人参考，一切以官方系统及当值主管最新指示为准。点「改路线」锁定字轨后可按「📋 精简」用竖排清单看表。",
+    footerNote:"＊本笔记纯作个人参考，一切以官方系统及当值主管最新指示为准。点「⇄」标记格或精简模式交接按钮可即查前／后手交车时间。",
     routeModalTitle:"改路线",secRoute:"选择路线（点选即时显示该线字轨）",earlyDuties:"早更字轨（点选即跳转并锁定记住）",lateDuties:"夜更字轨（点选即跳转至夜更并锁定记住）",
     clearHl:"显示全部（解除字轨锁定）",settingsTitle:"设置",fontSize:"字体大小",fSm:"小",fMd:"中",fLg:"大",fXl:"特大",
     langLabel:"显示语言",themeLabel:"外观主题",tLight:"明亮版",tDark:"黑暗版",tAuto:"跟随系统",
     autoDayTitle:"每次开 App 自动跳去今日日别",autoDaySub:"关闭时会保留上次查看的日别，并于不符时弹出提示",
     verDatePrefix:"程序更新：",checkNow:"检查更新",checking:"检查更新中...",upToDate:"已经是最新版本",
-    updatedToast:"已自动同步最新资料 v",offlineOnly:"目前为离线模式",clTitle:"📝 最近更新记录",clShowMore:"展开更早版本",clShowLess:"收起更早版本",
+    updatedToast:"已更新至最新版本 v",offlineOnly:"目前为离线模式",clTitle:"📝 最近更新记录",clShowMore:"展开更早版本",clShowLess:"收起更早版本",
+    forceCache:"🔄 强制重整缓存（保留密码与设置）",forceOffline:"⚠️ 目前无网络，已取消清缓存以免离线打不开",forceWorking:"正在清除旧缓存并重新载入...",
+    updFound:"🔔 发现新版本 v",updSub:"点击立即更新，保留通行码及所有设置",updNow:"立即更新",updLater:"稍后",updApplying:"正在同步最新资料...",
     viewDisc:"📄 查看使用须知及免责声明",lockLogout:"🔒 锁定并清除本机通行码",
     wnTitle:"🔔 最新更新通知",wnAck:"知道了，开始使用",
     fSignIn:"签到时间",fStartLoc:"开工地点",fNote:"备注／接车",fEndLoc:"收工地点",fEndTime:"收工时间",fOt:"补水",fTotal:"总工时",
     fBackTable:"📊 返回全表对照",fPickOther:"🔄 换路线／字轨",
+    hoTitle:"⇄ 交接车信息",hoGiveTitle:"➡️ 交车给人（后手几点开）",hoTakeTitle:"⬅️ 接人部车（前手几点交）",
+    hoNextDuty:"接车字轨",hoNextDep:"后手下程开出",hoNextLoc:"开出／接车地点",hoNextSign:"后手签到",
+    hoPrevDuty:"前手字轨",hoPrevTrip:"前手上一程",hoPrevEnd:"前手交车／收工",hoPrevLoc:"交车地点",
+    hoJumpBtn:"🔍 跳去 {D} 看全更",hoCrossNote:"跨线交车（{V} 车）。本笔记暂未收录该外线更表，实际交车位置及时间请以当值站长／系统为准。",
+    hoGiveTip:"可按后手开出时间决定直接靠站交车还是先停在一旁。",hoNoMatch:"本表内未找到对应的交接车记录，请以现场指示为准。",
     discTitle:"使用须知及免责声明",discAgree:"我已阅读、明白并同意以上条款",
     discItems:[
       "<strong>非官方工具：</strong>本笔记纯属个人整理之辅助查阅界面，与任何机构或营运商均无任何关联、授权或代表关系。",
@@ -386,6 +448,10 @@ function fb62(s){let v=0;for(let i=0;i<s.length;i++)v=v*62+B62.indexOf(s[i]);ret
 function b64ToBytes(b64){const bin=atob(b64),out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;}
 function getTodayDayKey(){const d=new Date().getDay();return d===0?"SUN":(d===6?"SAT":"MF");}
 function dayLabel(dk){const dict=I18N[curLang]||I18N["zh-HK"];return dk==="MF"?dict.dayMF:(dk==="SAT"?dict.daySAT:dict.daySUN);}
+function shiftLabel(sh){const dict=I18N[curLang]||I18N["zh-HK"];return sh==="late"?dict.lateShort:(sh==="split"?dict.splitShort:dict.earlyShort);}
+function toMin(tstr){if(!tstr)return null;const m=TIME_RE.exec(tstr);if(!m)return null;let tot=parseInt(m[1],10)*60+parseInt(m[2],10);if(tot<180)tot+=1440;return tot;}
+function firstHHMM(tstr){if(!tstr)return "";const m=TIME_RE.exec(tstr);return m?m[0]:"";}
+function escHtml(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 
 async function decryptPayload(encObj,passphrase){
   if(!window.crypto||!window.crypto.subtle)throw new Error("NO_CRYPTO");
@@ -404,9 +470,214 @@ let META=null,ROUTES=[],D=null,T2S={},STY=[],STR=[],curDataVer="",curAppUpdated=
 let autoDayOnLaunch=safeGet("en_auto_day","0")==="1";
 let curRoute=safeGet("en_route",""),curDay=autoDayOnLaunch?getTodayDayKey():safeGet("en_day","MF");
 let curFont=safeGet("en_font","md"),curLang=safeGet("en_lang","zh-HK"),curTheme=safeGet("en_theme","light");
-let viewMode=safeGet("en_view_mode","table"); // "table" | "focus"
-let hlCol=null,hlDutyName="",hlShift=null,curDuties={early:[],late:[]},curParsed=null;
+let viewMode=safeGet("en_view_mode","table");
+let hlCol=null,hlDutyName="",hlShift=null,curDuties={early:[],late:[]},curParsed=null,curHandovers=null;
 let dayWarnDismissed=false,clExpanded=false,pendingWhatsNew=false;
+let pendingUpdateInfo=null,updateDismissedVer="";
+
+// Build bidirectional vehicle handover index (forward pickup + reverse give-to-next-driver)
+function buildHandoverIndex(parsed){
+  const{R,C,nightRow,cells,col0Labels}=parsed;
+  const byCol={};
+  for(const cell of cells){
+    if(cell.cs===1&&cell.c>0){if(!byCol[cell.c])byCol[cell.c]=[];byCol[cell.c].push(cell);}
+  }
+  const pickups=[],releases=[];
+
+  for(const cStr of Object.keys(byCol)){
+    const c=parseInt(cStr,10);
+    const ccells=byCol[c].sort((a,b)=>a.r-b.r);
+    const byR={};for(const x of ccells)byR[x.r]=x;
+    const hasE=Boolean(byR[1]&&byR[1].text);
+    const hasL=Boolean(byR[nightRow]&&byR[nightRow].text);
+    const hasEF=Boolean(byR[nightRow-1]&&byR[nightRow-1].text);
+
+    const scanDuty=(shift,hdrR,bStart,bEnd,fStart)=>{
+      const name=byR[hdrR].text;
+      const signIn=byR[hdrR+1]?byR[hdrR+1].text:"";
+      const startLoc=byR[hdrR+2]?byR[hdrR+2].text:"";
+      const startNote=byR[hdrR+3]?byR[hdrR+3].text:"";
+      const endLoc=byR[fStart]?byR[fStart].text:"";
+      const endTime=byR[fStart+1]?byR[fStart+1].text:"";
+      const body=ccells.filter(x=>x.r>=bStart&&x.r<=bEnd&&x.text.trim());
+
+      const m0=JIE_RE.exec(startNote);
+      let curVeh=m0?m0[1]:name;
+      const isRealTrip=x=>TIME_RE.test(x.text)&&!x.text.startsWith("上段")&&!x.text.startsWith("下段")&&!x.text.startsWith("+2H");
+      const firstTrip=body.find(isRealTrip)||null;
+
+      if(m0){
+        pickups.push({
+          veh:curVeh,col:c,shift,duty:name,row:hdrR+3,type:"開工接車",
+          signIn,loc:startLoc,
+          nextTrip:firstTrip?firstTrip.text.replace(/\n/g," "):"",
+          nextTime:firstTrip?firstHHMM(firstTrip.text):firstHHMM(signIn),
+          nextLoc:firstTrip?(col0Labels[firstTrip.r]||"").replace(/\n/g," "):startLoc,
+          min:toMin(signIn)||(firstTrip?toMin(firstTrip.text):null)
+        });
+      }
+
+      let lastTrip=null,upperEnd="";
+      for(let i=0;i<body.length;i++){
+        const x=body[i],txt=x.text;
+        if(txt.startsWith("上段收"))upperEnd=txt;
+        if(isRealTrip(x))lastTrip=x;
+
+        if(txt.includes("中段")&&txt.includes("休息")){
+          const estM=toMin(upperEnd)||(lastTrip&&toMin(lastTrip.text)!==null?toMin(lastTrip.text)+75:null);
+          releases.push({
+            veh:curVeh,col:c,shift,duty:name,row:x.r,type:"中段交車",
+            endTime:upperEnd,loc:"",
+            prevTrip:lastTrip?lastTrip.text.replace(/\n/g," "):"",
+            prevLoc:lastTrip?(col0Labels[lastTrip.r]||"").replace(/\n/g," "):"",
+            min:estM
+          });
+        }
+
+        const m=JIE_RE.exec(txt);
+        if(m){
+          const newVeh=m[1];
+          const isMeal=txt.includes("用膳"),isRest=txt.includes("小休");
+          if(isMeal||isRest){
+            const estM=(lastTrip&&toMin(lastTrip.text)!==null)?toMin(lastTrip.text)+60:null;
+            releases.push({
+              veh:curVeh,col:c,shift,duty:name,row:x.r,
+              type:isMeal?"用膳前交車":"小休前交車",
+              endTime:"",loc:(col0Labels[x.r]||"").replace(/\n/g," "),
+              prevTrip:lastTrip?lastTrip.text.replace(/\n/g," "):"",
+              prevLoc:lastTrip?(col0Labels[lastTrip.r]||"").replace(/\n/g," "):"",
+              min:estM
+            });
+          }
+          let nxt=null;for(let j=i+1;j<body.length;j++){if(isRealTrip(body[j])){nxt=body[j];break;}}
+          let lowOpen="";for(let j=Math.max(0,i-3);j<i;j++){if(body[j].text.startsWith("下段開")){lowOpen=body[j].text;break;}}
+          const nxtMin=toMin(lowOpen)||(nxt?toMin(nxt.text):null);
+          pickups.push({
+            veh:newVeh,col:c,shift,duty:name,row:x.r,
+            type:isMeal?"用膳後接車":(isRest?"小休後接車":"下段接車"),
+            signIn:firstHHMM(lowOpen)||(nxt?firstHHMM(nxt.text):""),
+            loc:nxt?(col0Labels[nxt.r]||"").replace(/\n/g," "):(col0Labels[x.r]||"").replace(/\n/g," "),
+            nextTrip:nxt?nxt.text.replace(/\n/g," "):"",
+            nextTime:nxt?firstHHMM(nxt.text):firstHHMM(lowOpen),
+            nextLoc:nxt?(col0Labels[nxt.r]||"").replace(/\n/g," "):"",
+            min:nxtMin
+          });
+          curVeh=newVeh;
+        }
+      }
+
+      releases.push({
+        veh:curVeh,col:c,shift,duty:name,row:fStart,endRow2:fStart+1,type:"收工交車",
+        endTime,loc:endLoc,
+        prevTrip:lastTrip?lastTrip.text.replace(/\n/g," "):"",
+        prevLoc:lastTrip?(col0Labels[lastTrip.r]||"").replace(/\n/g," "):"",
+        min:toMin(endTime)
+      });
+    };
+
+    if(hasE){
+      const isSplit=(!hasL&&!hasEF);
+      scanDuty(isSplit?"split":"early",1,5,isSplit?R-5:nightRow-5,isSplit?R-4:nightRow-4);
+    }
+    if(hasL){
+      scanDuty("late",nightRow,nightRow+4,R-5,R-4);
+    }
+  }
+
+  for(const p of pickups){
+    if(p.veh.includes("-")){p.cross=true;continue;}
+    const cands=releases.filter(r=>r.veh===p.veh&&!(r.col===p.col&&r.shift===p.shift&&r.row===p.row));
+    if(p.min!==null&&cands.length){
+      const near=cands.filter(r=>r.min!==null&&(p.min-r.min)>=-60&&(p.min-r.min)<=300);
+      const pool=near.length?near:cands;
+      p.prev=pool.reduce((a,b)=>Math.abs(p.min-(a.min||0))<=Math.abs(p.min-(b.min||0))?a:b);
+    }else if(cands.length){p.prev=cands[0];}
+  }
+  for(const r of releases){
+    const cands=pickups.filter(p=>p.veh===r.veh&&!(p.col===r.col&&p.shift===r.shift&&p.row===r.row));
+    if(r.min!==null&&cands.length){
+      const near=cands.filter(p=>p.min!==null&&(p.min-r.min)>=-60&&(p.min-r.min)<=300);
+      if(near.length){
+        r.next=near.reduce((a,b)=>Math.abs(a.min-r.min)<=Math.abs(b.min-r.min)?a:b);
+      }
+    }
+  }
+
+  const cellMap={};
+  const put=(col,row,kind,obj)=>{
+    const k=col+"_"+row;
+    if(!cellMap[k])cellMap[k]={pickup:null,release:null};
+    cellMap[k][kind]=obj;
+  };
+  for(const p of pickups)put(p.col,p.row,"pickup",p);
+  for(const r of releases){
+    if(r.next){
+      put(r.col,r.row,"release",r);
+      if(r.endRow2)put(r.col,r.endRow2,"release",r);
+    }
+  }
+  return{pickups,releases,cellMap};
+}
+
+function openHandoverModal(hoData){
+  const dict=I18N[curLang]||I18N["zh-HK"];
+  document.getElementById("hoModalTitle").textContent=dict.hoTitle;
+  const body=document.getElementById("hoModalBody");
+  let html="";
+
+  // 1. Reverse handover (交車畀人 -> 後手幾時開)
+  if(hoData&&hoData.release&&hoData.release.next){
+    const rel=hoData.release,nh=rel.next;
+    const targetLabel=shiftLabel(nh.shift)+" "+nh.duty;
+    const depDisplay=nh.nextTrip||nh.signIn||"--";
+    html+='<div class="ho-sec give-sec">';
+    html+='<div class="ho-sec-hd"><span class="ho-sec-title">'+escHtml(dict.hoGiveTitle)+'</span><span class="ho-veh-tag">'+escHtml(rel.veh)+'車</span></div>';
+    html+='<div class="ho-kv">';
+    html+='<div class="ho-kv-box"><div class="ho-k">'+escHtml(dict.hoNextDuty)+'</div><div class="ho-v">'+escHtml(targetLabel)+' <span style="font-size:11.5px;font-weight:700;color:var(--modal-sub);">('+escHtml(convertText(nh.type))+')</span></div></div>';
+    html+='<div class="ho-kv-box"><div class="ho-k">'+escHtml(dict.hoNextDep)+'</div><div class="ho-v big-give">'+escHtml(convertText(depDisplay))+'</div></div>';
+    html+='<div class="ho-kv-box"><div class="ho-k">'+escHtml(dict.hoNextLoc)+'</div><div class="ho-v">'+escHtml(convertText(nh.nextLoc||nh.loc||"--"))+'</div></div>';
+    html+='<div class="ho-kv-box"><div class="ho-k">'+escHtml(dict.hoNextSign)+'</div><div class="ho-v">'+escHtml(convertText(nh.signIn||"--"))+'</div></div>';
+    html+='</div>';
+    html+='<div class="ho-note">💡 '+escHtml(dict.hoGiveTip)+'</div>';
+    html+='<button class="ho-jump-btn" type="button" data-jump-col="'+nh.col+'" data-jump-name="'+escHtml(nh.duty)+'" data-jump-shift="'+(nh.shift==="late"?"late":"early")+'">'+escHtml(dict.hoJumpBtn.replace("{D}",targetLabel))+'</button>';
+    html+='</div>';
+  }
+
+  // 2. Forward handover (接人部車 -> 前手幾時交)
+  if(hoData&&hoData.pickup){
+    const pk=hoData.pickup;
+    html+='<div class="ho-sec take-sec">';
+    html+='<div class="ho-sec-hd"><span class="ho-sec-title">'+escHtml(dict.hoTakeTitle)+'</span><span class="ho-veh-tag">'+escHtml(pk.veh)+'車</span></div>';
+    if(pk.cross){
+      html+='<div class="ho-note" style="margin-bottom:0;font-size:13px;color:var(--modal-fg);">'+escHtml(dict.hoCrossNote.replace("{V}",pk.veh))+'</div>';
+    }else if(pk.prev){
+      const pr=pk.prev;
+      const prevLabel=shiftLabel(pr.shift)+" "+pr.duty;
+      const endInfo=(pr.endTime?convertText(pr.endTime):"")+(pr.loc?" "+convertText(pr.loc):"");
+      html+='<div class="ho-kv">';
+      html+='<div class="ho-kv-box"><div class="ho-k">'+escHtml(dict.hoPrevDuty)+'</div><div class="ho-v">'+escHtml(prevLabel)+' <span style="font-size:11.5px;font-weight:700;color:var(--modal-sub);">('+escHtml(convertText(pr.type))+')</span></div></div>';
+      html+='<div class="ho-kv-box"><div class="ho-k">'+escHtml(dict.hoPrevTrip)+'</div><div class="ho-v big-time">'+escHtml(convertText(pr.prevTrip||"--"))+'</div></div>';
+      html+='<div class="ho-kv-box"><div class="ho-k">'+escHtml(dict.hoPrevEnd)+'</div><div class="ho-v">'+escHtml(endInfo.trim()||convertText(pr.type))+'</div></div>';
+      html+='<div class="ho-kv-box"><div class="ho-k">'+escHtml(dict.hoPrevLoc)+'</div><div class="ho-v">'+escHtml(convertText(pr.loc||pr.prevLoc||"--"))+'</div></div>';
+      html+='</div>';
+      html+='<button class="ho-jump-btn" type="button" data-jump-col="'+pr.col+'" data-jump-name="'+escHtml(pr.duty)+'" data-jump-shift="'+(pr.shift==="late"?"late":"early")+'">'+escHtml(dict.hoJumpBtn.replace("{D}",prevLabel))+'</button>';
+    }else{
+      html+='<div class="ho-note" style="margin-bottom:0;">'+escHtml(dict.hoNoMatch)+'</div>';
+    }
+    html+='</div>';
+  }
+
+  if(!html)html='<div class="ho-note">'+escHtml(dict.hoNoMatch)+'</div>';
+  body.innerHTML=html;
+  body.querySelectorAll("[data-jump-col]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const jc=parseInt(btn.dataset.jumpCol,10),jn=btn.dataset.jumpName,js=btn.dataset.jumpShift;
+      closeModal("hoBackdrop");
+      selectDutyFromPicker(jc,jn,js);
+    });
+  });
+  openModal("hoBackdrop");
+}
 
 function saveDutyState(){
   if(hlCol!==null&&hlDutyName){
@@ -504,8 +775,7 @@ function restoreSavedDuty(){
 }
 
 function getChangelogEntries(){
-  const list=(META&&Array.isArray(META.changelog))?META.changelog:[];
-  return list;
+  return (META&&Array.isArray(META.changelog))?META.changelog:[];
 }
 
 function renderChangelogInSettings(){
@@ -518,7 +788,7 @@ function renderChangelogInSettings(){
   let html="";
   for(const item of shown){
     const pts=(curLang==="zh-CN"?item.itemsCN:item.itemsHK)||item.itemsHK||[];
-    html+='<div class="cl-entry"><div class="cl-ver"><span>v'+item.v+'</span><span class="cl-date">'+(item.date||"")+'</span></div><ul class="cl-ul">'+pts.map(p=>"<li>"+p+"</li>").join("")+'</ul></div>';
+    html+='<div class="cl-entry"><div class="cl-ver"><span>v'+escHtml(item.v)+'</span><span class="cl-date">'+escHtml(item.date||"")+'</span></div><ul class="cl-ul">'+pts.map(p=>"<li>"+escHtml(p)+"</li>").join("")+'</ul></div>';
   }
   if(entries.length>3){
     html+='<button class="cl-more-btn" id="btnToggleCl" type="button">'+(clExpanded?dict.clShowLess:dict.clShowMore+'（'+(entries.length-3)+'）')+'</button>';
@@ -538,7 +808,7 @@ function checkAndShowWhatsNew(){
   const latest=entries[0];
   const pts=(curLang==="zh-CN"?latest.itemsCN:latest.itemsHK)||latest.itemsHK||[];
   document.getElementById("wnBadge").textContent="v"+latest.v+(latest.date?"・"+latest.date:"");
-  document.getElementById("wnContent").innerHTML='<ul class="disc-list" style="margin-bottom:4px;">'+pts.map(p=>"<li>"+p+"</li>").join("")+'</ul>';
+  document.getElementById("wnContent").innerHTML='<ul class="disc-list" style="margin-bottom:4px;">'+pts.map(p=>"<li>"+escHtml(p)+"</li>").join("")+'</ul>';
   openModal("wnBackdrop");
 }
 
@@ -566,16 +836,17 @@ function mountDecrypted(payload,dataVer,isInitialMount){
 }
 
 function lockApp(msg,isInfo){
-  META=null;D=null;T2S={};STY=[];STR=[];activePass="";ROUTES=[];curParsed=null;
+  META=null;D=null;T2S={};STY=[];STR=[];activePass="";ROUTES=[];curParsed=null;curHandovers=null;
   safeDel("en_pass");safeDel("en_enc_cache");
   document.title="東方筆記";
   document.getElementById("rosterTable").innerHTML="";
   document.getElementById("focusInner").innerHTML="";
   document.getElementById("appRoot").classList.add("hidden");
+  document.getElementById("updateBar").classList.add("hidden");
   document.getElementById("lockScreen").classList.remove("hidden");
   document.getElementById("pwInput").value="";
   setLockMsg(msg||"",!!isInfo);
-  closeModal("setBackdrop");closeModal("routeBackdrop");closeModal("discBackdrop");closeModal("wnBackdrop");
+  closeModal("setBackdrop");closeModal("routeBackdrop");closeModal("discBackdrop");closeModal("wnBackdrop");closeModal("hoBackdrop");
 }
 
 function setLockMsg(text,isInfo){
@@ -636,6 +907,15 @@ async function tryAutoUnlock(){
   }
 }
 
+// Non-disruptive update check: prompts user at bottom bar instead of auto-reloading mid-read!
+function showUpdateBanner(info){
+  pendingUpdateInfo=info;
+  const dict=I18N[curLang]||I18N["zh-HK"];
+  const labelVer=info.remoteData||info.remoteShell;
+  document.getElementById("updBarTxt").innerHTML=escHtml(dict.updFound+labelVer)+'<small>'+escHtml(dict.updSub)+'</small>';
+  document.getElementById("updateBar").classList.remove("hidden");
+}
+
 async function checkSyncUpdate(isManual){
   const dict=I18N[curLang]||I18N["zh-HK"];
   if(!location.protocol.startsWith("http")){if(isManual)showToast(dict.offlineOnly);return;}
@@ -646,26 +926,14 @@ async function checkSyncUpdate(isManual){
     const info=await vRes.json();
     const remoteShell=info.version||APP_VERSION;
     const remoteData=info.dataVersion||info.version||curDataVer;
+    const needShell=(remoteShell!==APP_VERSION);
+    const needData=(remoteData&&remoteData!==curDataVer);
 
-    if(remoteShell!==APP_VERSION){
-      try{
-        if("caches"in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}
-        if("serviceWorker"in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})));}
-      }catch(e){}
-      try{sessionStorage.setItem("en_updated_ver",remoteData);}catch(e){}
-      location.reload();
-      return;
-    }
-
-    if(remoteData&&remoteData!==curDataVer&&activePass){
-      const newEnc=await fetchEncryptedBlob(true);
-      try{
-        const newPayload=await decryptPayload(newEnc,activePass);
-        if(safeGet("en_pass",""))safeSet("en_enc_cache",JSON.stringify(newEnc));
-        mountDecrypted(newPayload,newEnc.v||remoteData,false);
-        showToast(dict.updatedToast+(newEnc.v||remoteData));
-      }catch(decErr){
-        lockApp("通行碼已更新，請輸入新通行碼",false);
+    if(needShell||needData){
+      const sig=remoteShell+"_"+remoteData;
+      if(isManual||updateDismissedVer!==sig){
+        if(isManual)closeModal("setBackdrop");
+        showUpdateBanner({needShell,needData,remoteShell,remoteData,sig});
       }
     }else if(isManual){
       showToast(dict.upToDate+" (v"+(curDataVer||APP_VERSION)+")");
@@ -673,6 +941,56 @@ async function checkSyncUpdate(isManual){
   }catch(e){
     if(isManual)showToast(dict.upToDate+" (v"+(curDataVer||APP_VERSION)+")");
   }
+}
+
+async function applyPendingUpdate(){
+  if(!pendingUpdateInfo)return;
+  const dict=I18N[curLang]||I18N["zh-HK"];
+  const{needShell,remoteData}=pendingUpdateInfo;
+  document.getElementById("updateBar").classList.add("hidden");
+  showToast(dict.updApplying);
+  if(needShell){
+    try{
+      if("caches"in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}
+      if("serviceWorker"in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})));}
+      safeDel("en_enc_cache"); // Keep en_pass & settings! Fresh data.enc.json loads after reload
+    }catch(e){}
+    try{sessionStorage.setItem("en_updated_ver",remoteData);}catch(e){}
+    location.reload();
+    return;
+  }
+  try{
+    const newEnc=await fetchEncryptedBlob(true);
+    const newPayload=await decryptPayload(newEnc,activePass);
+    if(safeGet("en_pass",""))safeSet("en_enc_cache",JSON.stringify(newEnc));
+    pendingUpdateInfo=null;
+    mountDecrypted(newPayload,newEnc.v||remoteData,false);
+    showToast(dict.updatedToast+(newEnc.v||remoteData));
+  }catch(decErr){
+    lockApp("通行碼已更新，請輸入新通行碼",false);
+  }
+}
+
+// Force Clear Cache (preserves passcode & all user preferences!)
+async function forceClearCachePreservePrefs(){
+  const dict=I18N[curLang]||I18N["zh-HK"];
+  if(!location.protocol.startsWith("http")){showToast(dict.offlineOnly);return;}
+  if(!navigator.onLine){showToast(dict.forceOffline);return;}
+  showToast(dict.forceWorking);
+  try{
+    if("caches"in window){
+      const ks=await caches.keys();
+      await Promise.all(ks.map(k=>caches.delete(k)));
+    }
+    if("serviceWorker"in navigator){
+      const rs=await navigator.serviceWorker.getRegistrations();
+      await Promise.all(rs.map(r=>r.unregister().catch(()=>{})));
+    }
+    // Clear cached ciphertext blob ONLY so fresh data.enc.json downloads; KEEP en_pass and all prefs!
+    safeDel("en_enc_cache");
+  }catch(e){}
+  const base=location.href.split("?")[0].split("#")[0];
+  setTimeout(()=>location.replace(base+"?r="+Date.now()),350);
 }
 
 const sysDarkMQ=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
@@ -756,15 +1074,11 @@ function renderSheet(){
   document.getElementById("effLabel").textContent=effDate?(effDate+" "+dict.effSuffix):"--";
 
   const occ=Array.from({length:R},()=>new Uint8Array(C));
-  curDuties={early:[],late:[]};
   const parsedCells=[],col0Labels=new Array(R).fill(""),depots=new Array(C).fill("");
-  const tbl=document.getElementById("rosterTable"),frag=document.createDocumentFragment();
   const cellRe=/^([0-9a-zA-Z]+)(?::([0-9a-zA-Z]+))?(?:\+([0-9a-zA-Z]+))?(?:\*([0-9a-zA-Z]+))?$/;
 
+  // Pass 1: parse grid & build handover index before DOM assembly
   for(let rIdx=0;rIdx<R;rIdx++){
-    const tr=document.createElement("tr");
-    if(rIdx===nightRow){tr.className="night-start";tr.id="nightAnchor";}
-    if(rIdx===0)tr.id="earlyAnchor";
     const toks=rows[rIdx]?rows[rIdx].split(","):[];
     let curC=0,prevSt=0;
     for(const tok of toks){
@@ -774,47 +1088,65 @@ function renderSheet(){
       const st=m[2]!==undefined?fb62(m[2]):prevSt;prevSt=st;
       const rs=m[3]?fb62(m[3]):1,cs=m[4]?fb62(m[4]):1;
       for(let rr=rIdx;rr<rIdx+rs&&rr<R;rr++)for(let cc=curC;cc<curC+cs&&cc<C;cc++)occ[rr][cc]=1;
-
       const rawText=STR[si]||"";
       const[bg,fg]=STY[st]||["#ffffff","#000000"];
       parsedCells.push({r:rIdx,c:curC,rs,cs,text:rawText,bg,fg});
       if(curC===0)for(let rr=rIdx;rr<rIdx+rs&&rr<R;rr++)col0Labels[rr]=rawText;
       if(rIdx===0&&curC>0)for(let cc=curC;cc<curC+cs&&cc<C;cc++)depots[cc]=rawText;
+      curC+=cs;
+    }
+  }
+  curParsed={R,C,nightRow,effDate,cells:parsedCells,col0Labels,depots};
+  curHandovers=buildHandoverIndex(curParsed);
 
+  // Pass 2: build DOM rows with handover click handlers
+  curDuties={early:[],late:[]};
+  const rowCells=Array.from({length:R},()=>[]);
+  for(const cell of parsedCells)rowCells[cell.r].push(cell);
+  const tbl=document.getElementById("rosterTable"),frag=document.createDocumentFragment();
+
+  for(let rIdx=0;rIdx<R;rIdx++){
+    const tr=document.createElement("tr");
+    if(rIdx===nightRow){tr.className="night-start";tr.id="nightAnchor";}
+    if(rIdx===0)tr.id="earlyAnchor";
+    for(const cell of rowCells[rIdx]){
       const td=document.createElement("td");
-      if(rs>1)td.rowSpan=rs;if(cs>1)td.colSpan=cs;
-      td.textContent=convertText(rawText);
-      const[mBg,mFg]=mapCellColors(bg,fg,dark);
+      if(cell.rs>1)td.rowSpan=cell.rs;if(cell.cs>1)td.colSpan=cell.cs;
+      td.textContent=convertText(cell.text);
+      const[mBg,mFg]=mapCellColors(cell.bg,cell.fg,dark);
       td.style.backgroundColor=mBg;td.style.color=mFg;
-      td.dataset.col=curC;td.dataset.cs=cs;
-      const colNum=curC;
-      if(colNum===0)td.classList.add("col-sticky");
+      td.dataset.col=cell.c;td.dataset.cs=cell.cs;
+      if(cell.c===0)td.classList.add("col-sticky");
       if(rIdx===1)td.classList.add("sticky-early-hdr");
       if(rIdx===nightRow)td.classList.add("sticky-late-hdr");
-      if(colNum>0&&(rIdx===1||rIdx===nightRow)&&rawText){
+      if(cell.c>0&&(rIdx===1||rIdx===nightRow)&&cell.text){
         const sh=rIdx===1?"early":"late";
         td.classList.add("duty-hdr");td.dataset.shift=sh;
-        td.addEventListener("click",()=>toggleHighlight(colNum,rawText,sh));
-        if(rIdx===1)curDuties.early.push({col:colNum,name:rawText});
-        else curDuties.late.push({col:colNum,name:rawText});
+        td.addEventListener("click",()=>toggleHighlight(cell.c,cell.text,sh));
+        if(rIdx===1)curDuties.early.push({col:cell.c,name:cell.text});
+        else curDuties.late.push({col:cell.c,name:cell.text});
+      }else if(cell.c>0&&cell.cs===1){
+        const ho=curHandovers.cellMap[cell.c+"_"+rIdx];
+        if(ho&&(ho.pickup||(ho.release&&ho.release.next))){
+          td.classList.add("ho-cell");
+          td.addEventListener("click",()=>openHandoverModal(ho));
+        }
       }
-      tr.appendChild(td);curC+=cs;
+      tr.appendChild(td);
     }
     frag.appendChild(tr);
   }
-  curParsed={R,C,nightRow,effDate,cells:parsedCells,col0Labels,depots};
   tbl.innerHTML="";tbl.appendChild(frag);applyHighlight();updateRouteBtn();updateDayAlert();
   if(viewMode==="focus"&&hlCol!==null)renderFocusView();
 }
-
-function escHtml(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 
 function renderFocusView(){
   const box=document.getElementById("focusInner");
   if(!curParsed||hlCol===null){box.innerHTML="";return;}
   const dict=I18N[curLang]||I18N["zh-HK"];
   const dark=isDarkActive();
-  const{R,nightRow,effDate,cells,col0Labels,depots}=curParsed;
+  const{R,nightRow,cells,col0Labels,depots}=curParsed;
+  const hoMap=(curHandovers&&curHandovers.cellMap)||{};
   const colCells=cells.filter(x=>x.c===hlCol&&x.cs===1).sort((a,b)=>a.r-b.r);
   const byRow={};for(const cell of colCells)byRow[cell.r]=cell;
 
@@ -842,6 +1174,9 @@ function renderFocusView(){
   const otPay=byRow[ftrStart+2]?byRow[ftrStart+2].text:"--";
   const totalHrs=byRow[ftrStart+3]?byRow[ftrStart+3].text:"--";
 
+  const hoClickQueue=[];
+  const regHo=hoObj=>{const idx=hoClickQueue.length;hoClickQueue.push(hoObj);return idx;};
+
   let html='<div class="focus-hero">';
   html+='<div class="focus-hero-top"><div class="focus-badges">';
   html+='<span class="f-badge-rt">'+escHtml(curRoute)+'</span>';
@@ -852,7 +1187,16 @@ function renderFocusView(){
   html+='<div><div class="fh-k">'+escHtml(dict.fSignIn)+'</div><div class="fh-v hi">'+escHtml(convertText(signIn))+'</div></div>';
   html+='<div><div class="fh-k">'+escHtml(dict.fStartLoc)+'</div><div class="fh-v">'+escHtml(convertText(startLoc))+'</div></div>';
   html+='<div><div class="fh-k">'+escHtml(dict.fNote)+'</div><div class="fh-v" style="font-size:13.5px;">'+escHtml(convertText(startNote||"--"))+'</div></div>';
-  html+='</div></div>';
+  html+='</div>';
+
+  // Start handover chip (if starting shift picks up a bus)
+  const startHo=hoMap[hlCol+"_"+(hdrR+3)];
+  if(startHo&&startHo.pickup){
+    const pk=startHo.pickup,idx=regHo(startHo);
+    const subTxt=pk.cross?(pk.veh+"車（跨線）"):(pk.prev?(shiftLabel(pk.prev.shift)+pk.prev.duty+" "+(pk.prev.endTime?convertText(pk.prev.endTime)+"交":"交車")):"查看詳情");
+    html+='<div class="ho-chip-row"><button class="ho-chip take" type="button" data-ho-idx="'+idx+'"><span>⬅️ 開工接 '+escHtml(pk.veh)+'車・'+escHtml(subTxt)+'</span><span>▸</span></button></div>';
+  }
+  html+='</div>';
 
   html+='<div class="tl-list">';
   for(const cell of colCells){
@@ -863,6 +1207,7 @@ function renderFocusView(){
     const locRaw=(col0Labels[cell.r]||"").replace(/\n/g," ");
     const locTxt=convertText(locRaw);
     const bgLow=(cell.bg||"#ffffff").toLowerCase();
+    const cellHo=hoMap[hlCol+"_"+cell.r];
 
     let kind="trip",showLoc=true;
     if(raw.includes("中段")&&raw.includes("休息")){kind="split";showLoc=false;}
@@ -871,21 +1216,39 @@ function renderFocusView(){
     else if(raw.startsWith("上段")||raw.startsWith("下段")||raw.startsWith("+2H")||raw.startsWith("接")||raw.startsWith("往")){kind="info";showLoc=false;}
     else if(bgLow==="#1db100"||bgLow==="#1cae00"||raw.startsWith("私")){kind="dead";showLoc=false;}
 
+    let chipsHtml="";
+    if(cellHo){
+      if(cellHo.release&&cellHo.release.next){
+        const rel=cellHo.release,nh=rel.next,idx=regHo(cellHo);
+        const nhTime=nh.nextTime||nh.signIn||"";
+        chipsHtml+='<button class="ho-chip give" type="button" data-ho-idx="'+idx+'">➡️ 交 '+escHtml(rel.veh)+'車 畀 '+escHtml(shiftLabel(nh.shift)+nh.duty)+'（'+escHtml(nhTime?nhTime+" 開":convertText(nh.nextTrip||"詳情"))+'）▸</button>';
+      }
+      if(cellHo.pickup){
+        const pk=cellHo.pickup,idx=regHo(cellHo);
+        const pkSub=pk.cross?"跨線":(pk.prev?(shiftLabel(pk.prev.shift)+pk.prev.duty+(pk.prev.endTime?" "+pk.prev.endTime:"")):"詳情");
+        chipsHtml+='<button class="ho-chip take" type="button" data-ho-idx="'+idx+'">⬅️ 接 '+escHtml(pk.veh)+'車（'+escHtml(pkSub)+'）▸</button>';
+      }
+    }
+
     if(kind==="split"){
-      html+='<div class="tl-card kind-split"><div class="tl-main" style="font-size:15px;">⏸️ '+escHtml(txt.replace(/\n/g," "))+'</div></div>';
+      html+='<div class="tl-card kind-split"><div class="tl-main" style="font-size:15px;text-align:center;">⏸️ '+escHtml(txt.replace(/\n/g," "))+'</div>';
+      if(chipsHtml)html+='<div class="ho-chip-row" style="justify-content:center;">'+chipsHtml+'</div>';
+      html+='</div>';
       continue;
     }
 
     const[mBg,mFg]=mapCellColors(cell.bg,cell.fg,dark);
     const isSpecialBg=bgLow!=="#ffffff"&&kind==="trip";
     const borderSty=isSpecialBg?' style="border-left-color:'+cell.bg+'"':"";
-    html+='<div class="tl-card kind-'+kind+'"'+borderSty+'><div class="tl-left">';
+    html+='<div class="tl-card kind-'+kind+'"'+borderSty+'><div class="tl-card-top"><div class="tl-left">';
     if(showLoc&&locTxt)html+='<div class="tl-loc">📍 '+escHtml(locTxt)+'</div>';
     html+='<div class="tl-main">'+escHtml(txt)+'</div></div>';
     if(isSpecialBg){
       const tagTxt=txt.split("\n")[0];
       html+='<span class="tl-pill-badge" style="background:'+mBg+';color:'+mFg+';">'+escHtml(tagTxt)+'</span>';
     }
+    html+='</div>';
+    if(chipsHtml)html+='<div class="ho-chip-row">'+chipsHtml+'</div>';
     html+='</div>';
   }
   html+='</div>';
@@ -897,6 +1260,14 @@ function renderFocusView(){
   html+='<div><div class="fs-k">'+escHtml(dict.fTotal)+'</div><div class="fs-v">'+escHtml(convertText(totalHrs))+'</div></div>';
   html+='</div>';
 
+  // End-of-shift reverse handover bar (who takes my bus when I finish!)
+  const endHo=hoMap[hlCol+"_"+ftrStart];
+  if(endHo&&endHo.release&&endHo.release.next){
+    const rel=endHo.release,nh=rel.next,idx=regHo(endHo);
+    const nhDep=nh.nextTrip?convertText(nh.nextTrip):(nh.signIn||"");
+    html+='<button class="end-ho-bar" type="button" data-ho-idx="'+idx+'"><span>➡️ 收工交 '+escHtml(rel.veh)+'車 畀 '+escHtml(shiftLabel(nh.shift)+nh.duty)+'（下程 '+escHtml(nhDep)+' 開）</span><span>▸</span></button>';
+  }
+
   html+='<div class="focus-actions">';
   html+='<button class="focus-act-btn" id="btnFocusBackTable" type="button">'+escHtml(dict.fBackTable)+'</button>';
   html+='<button class="focus-act-btn" id="btnFocusPickOther" type="button">'+escHtml(dict.fPickOther)+'</button>';
@@ -904,6 +1275,9 @@ function renderFocusView(){
   html+='<div class="footer-note" style="background:transparent;padding-left:2px;padding-right:2px;">'+escHtml(dict.footerNote)+'</div>';
 
   box.innerHTML=html;
+  box.querySelectorAll("[data-ho-idx]").forEach(btn=>{
+    btn.addEventListener("click",()=>openHandoverModal(hoClickQueue[parseInt(btn.dataset.hoIdx,10)]));
+  });
   document.getElementById("btnFocusBackTable").addEventListener("click",()=>{setViewMode("table",true);requestAnimationFrame(()=>scrollToHighlighted(false));});
   document.getElementById("btnFocusPickOther").addEventListener("click",openRouteModal);
   document.getElementById("focusWrap").scrollTo({top:0});
@@ -1016,11 +1390,10 @@ function openRouteModal(){renderRouteModal();openModal("routeBackdrop");}
 function openModal(id){document.getElementById(id).classList.add("open");}
 function closeModal(id){document.getElementById(id).classList.remove("open");}
 
+// Register SW without forced auto-reload (so user is NEVER interrupted mid-read!)
 function initServiceWorker(){
   try{
     if(!("serviceWorker"in navigator)||!location.protocol.startsWith("http"))return;
-    let rel=false;
-    navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rel)return;rel=true;location.reload();});
     navigator.serviceWorker.register("./sw.js").then(r=>r.update().catch(()=>{})).catch(()=>{});
   }catch(e){}
 }
@@ -1047,6 +1420,7 @@ document.getElementById("btnUnlock").addEventListener("click",handleUnlock);
 document.getElementById("pwInput").addEventListener("keydown",e=>{if(e.key==="Enter")handleUnlock();});
 document.getElementById("btnTogglePw").addEventListener("click",()=>{const i=document.getElementById("pwInput");i.type=i.type==="password"?"text":"password";});
 document.getElementById("btnLockLogout").addEventListener("click",()=>lockApp("已鎖定並清除本機通行碼",true));
+document.getElementById("btnForceCache").addEventListener("click",forceClearCachePreservePrefs);
 document.getElementById("btnShowDisc").addEventListener("click",()=>{closeModal("setBackdrop");openDisclaimerModal();});
 document.getElementById("btnAgreeDisc").addEventListener("click",()=>{
   safeSet("en_disc_v2","1");closeModal("discBackdrop");
@@ -1055,6 +1429,11 @@ document.getElementById("btnAgreeDisc").addEventListener("click",()=>{
 document.getElementById("btnCloseWn").addEventListener("click",()=>{
   safeSet("en_seen_ver",APP_VERSION+"_"+(curDataVer||APP_VERSION));
   closeModal("wnBackdrop");
+});
+document.getElementById("btnApplyUpdate").addEventListener("click",applyPendingUpdate);
+document.getElementById("btnLaterUpdate").addEventListener("click",()=>{
+  if(pendingUpdateInfo)updateDismissedVer=pendingUpdateInfo.sig;
+  document.getElementById("updateBar").classList.add("hidden");
 });
 
 document.getElementById("btnModeToggle").addEventListener("click",()=>{
@@ -1075,6 +1454,8 @@ document.getElementById("dayBtns").addEventListener("click",e=>{const b=e.target
 document.getElementById("btnRoutePick").addEventListener("click",openRouteModal);
 document.getElementById("closeRouteModal").addEventListener("click",()=>closeModal("routeBackdrop"));
 document.getElementById("routeBackdrop").addEventListener("click",e=>{if(e.target.id==="routeBackdrop")closeModal("routeBackdrop");});
+document.getElementById("closeHoModal").addEventListener("click",()=>closeModal("hoBackdrop"));
+document.getElementById("hoBackdrop").addEventListener("click",e=>{if(e.target.id==="hoBackdrop")closeModal("hoBackdrop");});
 document.getElementById("btnSettings").addEventListener("click",()=>{renderChangelogInSettings();openModal("setBackdrop");});
 document.getElementById("closeSetModal").addEventListener("click",()=>closeModal("setBackdrop"));
 document.getElementById("setBackdrop").addEventListener("click",e=>{if(e.target.id==="setBackdrop")closeModal("setBackdrop");});
