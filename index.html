@@ -91,10 +91,10 @@
   .sheet-wrap{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--sheet-bg);position:relative;}
   table.roster{border-collapse:separate;border-spacing:0;table-layout:fixed;background:var(--sheet-bg);margin:0;}
   table.roster td{border-right:1.5px solid var(--grid-border);border-bottom:1.5px solid var(--grid-border);text-align:center;vertical-align:middle;padding:var(--cell-pad);font-family:"SF Pro Rounded",ui-rounded,"Hiragino Maru Gothic ProN","PingFang HK","Noto Sans TC","Heiti TC","Microsoft JhengHei",sans-serif;font-size:var(--cell-font);line-height:1.16;font-weight:900;-webkit-text-stroke:0.25px currentColor;letter-spacing:.2px;white-space:pre-line;word-break:keep-all;width:var(--cell-w);min-width:var(--cell-w);height:var(--cell-h);font-variant-numeric:tabular-nums;position:relative;}
-  table.roster td.col-sticky{position:sticky;left:0;z-index:10;width:var(--sticky-w);min-width:var(--sticky-w);max-width:var(--sticky-w);border-right:2px solid var(--sticky-border);font-weight:800;font-size:var(--sticky-font);}
-  table.roster td.sticky-early-hdr{position:sticky;top:0;z-index:15;}
+  table.roster td.col-sticky{position:sticky;left:0;z-index:20;width:var(--sticky-w);min-width:var(--sticky-w);max-width:var(--sticky-w);border-right:2px solid var(--sticky-border);font-weight:800;font-size:var(--sticky-font);}
+  table.roster td.sticky-early-hdr{position:sticky;top:0;z-index:12;}
   table.roster td.sticky-early-hdr.col-sticky{z-index:25;}
-  table.roster td.sticky-late-hdr{position:sticky;top:0;z-index:16;}
+  table.roster td.sticky-late-hdr{position:sticky;top:0;z-index:13;}
   table.roster td.sticky-late-hdr.col-sticky{z-index:26;}
   table.roster td.duty-hdr{cursor:pointer;font-size:var(--hdr-font);font-weight:900;letter-spacing:.4px;user-select:none;}
   table.roster td.duty-hdr.hl-hdr{outline:2px solid #facc15;outline-offset:-2px;background:#1d4ed8!important;color:#fff!important;}
@@ -256,7 +256,7 @@
       <input type="file" id="localEncInput" accept=".json" class="hidden" />
       <button class="local-pick-btn" id="btnLocalEnc" type="button">📂 單機測試：揀選 data.enc.json</button>
     </div>
-    <div class="lock-foot">東方筆記 v2.2.2・AES-256 端對端解密</div>
+    <div class="lock-foot">東方筆記 v2.2.4・AES-256 端對端解密</div>
   </div>
 </div>
 
@@ -336,7 +336,7 @@
   <div class="ver-box">
     <img class="ver-logo" src="data:image/jpeg;base64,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" alt="東方筆記">
     <div class="ver-info">
-      <strong id="verText">東方筆記 v2.2.2</strong><br>
+      <strong id="verText">東方筆記 v2.2.4</strong><br>
       <span id="verDateText">程式更新：20-12-2026</span>
     </div>
     <button class="ver-check-btn" id="btnManualCheck" data-i18n="checkNow">檢查更新</button>
@@ -358,7 +358,7 @@
 
 <!-- What's New Modal -->
 <div class="backdrop center-modal" id="wnBackdrop"><div class="modal-card"><div class="modal-head"><div class="modal-title" data-i18n="wnTitle">🔔 最新更新通知</div></div><div class="modal-body">
-  <div class="wn-badge" id="wnBadge">v2.2.2</div>
+  <div class="wn-badge" id="wnBadge">v2.2.4</div>
   <div id="wnContent"></div>
   <button class="disc-agree-btn" id="btnCloseWn" style="margin-top:14px;" data-i18n="wnAck">知道了，開始使用</button>
 </div></div></div>
@@ -366,7 +366,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION="2.2.2";
+const APP_VERSION="2.2.4";
 const APP_UPDATED_DEFAULT="20-12-2026";
 const DATA_URL="./data.enc.json";
 const VERSION_URL="./version.json";
@@ -1165,8 +1165,8 @@ function renderSheet(){
       td.style.backgroundColor=mBg;td.style.color=mFg;
       td.dataset.col=cell.c;td.dataset.cs=cell.cs;
       if(cell.c===0)td.classList.add("col-sticky");
-      if(rIdx===1)td.classList.add("sticky-early-hdr");
-      if(rIdx===nightRow)td.classList.add("sticky-late-hdr");
+      if(rIdx===1&&cell.rs===1)td.classList.add("sticky-early-hdr");
+      if(rIdx===nightRow&&cell.rs===1)td.classList.add("sticky-late-hdr");
       if(cell.c>0&&(rIdx===1||rIdx===nightRow)&&cell.text){
         const sh=rIdx===1?"early":"late";
         td.classList.add("duty-hdr");td.dataset.shift=sh;
